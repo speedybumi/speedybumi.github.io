@@ -7,7 +7,7 @@
 <title>Bumi UGC Portfolio</title>
 <meta property="og:title" content="Bumi UGC Portfolio">
 <meta property="og:description" content="Pet UGC from Bumi, a real black lab mix: product demos, treat reactions and cozy at-home moments. English and Spanish.">
-<meta property="og:image" content="https://speedybumi.github.io/videos/bacon-bone.jpg">
+<meta property="og:image" content="https://speedybumi.github.io/videos/bumi-hero.jpg">
 <meta property="og:url" content="https://speedybumi.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
@@ -73,6 +73,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--toy);outline-offset
 .stat b{font:800 clamp(28px,5vw,38px)/1 var(--display);letter-spacing:-.01em;color:var(--coat-ink);font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:#c9ced5;line-height:1.35}
 .asof{font-size:12px;color:#8d96a2;margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px;align-items:center}
+.hero-text{display:grid;gap:14px}
+.hero-photo{margin:0;border-radius:22px;overflow:hidden;border:6px solid #2a2f36;box-shadow:0 10px 30px rgba(0,0,0,.35);aspect-ratio:4/5}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero-photo{max-width:300px;width:100%;margin:0 auto;order:-1}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-block;font:600 15px/1 var(--body);border-radius:999px;padding:13px 20px;text-decoration:none}
+.btn.primary{background:var(--toy);color:#fff}
+.btn.ghost{border:1px solid #3a4049;color:var(--coat-ink)}
+.trust{display:flex;flex-wrap:wrap;gap:10px}
+.trust span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
 footer{color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -80,7 +91,8 @@ footer{color:var(--muted);font-size:13px}
 
 
 <header class="coat">
-  <div class="wrap">
+  <div class="wrap hero">
+   <div class="hero-text">
     <div class="eyebrow">Pet UGC creator · New Jersey, USA</div>
     <h1>Bumi</h1>
     <p class="lede">A real black lab mix testing real products. Short vertical videos for pet brands: toy tests, mealtime, walks and cozy at-home moments, filmed and edited by his owner, Marco.</p>
@@ -90,13 +102,20 @@ footer{color:var(--muted);font-size:13px}
       <span class="tag">9:16 vertical</span>
       <span class="tag">Edited or raw clips</span>
       <span class="tag">Dog products</span>
+      <span class="tag">Apparel try-ons</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="mailto:bumi20947@gmail.com?subject=Working%20with%20Bumi">Email Bumi</a>
+      <a class="btn ghost" href="#samples">See sample ads</a>
     </div>
     <div class="stats" aria-label="Channel reach">
-      <div class="stat"><b>50K+</b><span>YouTube Shorts views in the last 28 days</span></div>
-      <div class="stat"><b>185+</b><span>YouTube subscribers, growing every week</span></div>
+      <div class="stat"><b>55K+</b><span>YouTube Shorts views</span></div>
+      <div class="stat"><b>209</b><span>YouTube subscribers, +172 in the last 28 days</span></div>
       <div class="stat"><b>7.7K</b><span>views on the top Short</span></div>
     </div>
-    <p class="asof">Updated November 2026</p>
+    <p class="asof">Updated November 27, 2026</p>
+   </div>
+   <figure class="hero-photo"><img src="videos/bumi-hero.jpg" alt="Bumi, a black lab mix, sitting on a leather couch in a brown hoodie" width="720" height="900"></figure>
   </div>
 </header>
 
@@ -118,6 +137,16 @@ footer{color:var(--muted);font-size:13px}
     </section>
 
     <section>
+      <h2>Creator programs</h2>
+      <p class="sub">Vetted and active on these platforms.</p>
+      <div class="trust">
+        <span>Chewy Chewpanions creator · <a href="https://chewpanions.chewy.com/speedybumi" target="_blank" rel="noopener">storefront</a></span>
+        <span>JoinBrands certified: UGC video, video ad, UGC photo</span>
+        <span><a href="https://collabstr.com/speedybumi" target="_blank" rel="noopener">Collabstr</a> creator</span>
+      </div>
+    </section>
+
+    <section id="samples">
       <h2>Sample ads</h2>
       <p class="sub">Tap to play. Each runs 11 to 14 seconds: a hook in the first 2 seconds, the product or moment in use, then a clear payoff line. Shot on iPhone with no music, so your team can add its own sound.</p>
       <div class="reel">
@@ -156,6 +185,7 @@ footer{color:var(--muted);font-size:13px}
           <li>First reactions and unboxings</li>
           <li>Problem / solution and step-by-step formats</li>
           <li>Everyday lifestyle clips (walks, naps, mealtime)</li>
+          <li>Apparel and costume try-ons (hoodies, bandanas, capes)</li>
           <li>2–3 hook options per video for ad testing</li>
           <li>15–60 second cuts to fit your brief</li>
           <li>English or Spanish on-screen text</li>
@@ -181,7 +211,8 @@ footer{color:var(--muted);font-size:13px}
         <span class="mail" id="mail">bumi20947@gmail.com</span>
         <button type="button" id="copy">Copy email</button>
       </div>
-      <p class="sub" style="margin:0">Send the product and a brief, and I'll send back the finished video. Rates on request, or <a href="https://collabstr.com/speedybumi" target="_blank" rel="noopener">book a package on Collabstr</a>.</p>
+      <p class="sub" style="margin:0">Send the product and a brief, and I'll send back the finished video, usually within 7 days of the product arriving. Usage rights, whitelisting and raw clips available. I reply within 24 hours. Rates on request, or <a href="https://collabstr.com/speedybumi" target="_blank" rel="noopener">book a package on Collabstr</a>.</p>
+      <div class="cta"><a class="btn primary" href="mailto:bumi20947@gmail.com?subject=Working%20with%20Bumi">Email Bumi</a></div>
     </section>
 
     <footer>Marco &amp; Bumi · New Jersey, USA</footer>
