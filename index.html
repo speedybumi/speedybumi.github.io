@@ -84,6 +84,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--toy);outline-offset
 .btn.ghost{border:1px solid #3a4049;color:var(--coat-ink)}
 .trust{display:flex;flex-wrap:wrap;gap:10px}
 .trust span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.phone{position:relative}
+.phone video.pv{cursor:pointer}
+.tap{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(10,12,16,.72);color:#fff;font:600 13px/1 var(--body);padding:8px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .3s}
+.phone.full .tap{opacity:0}
+.reveal{opacity:0;transform:translateY(22px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.reveal.in{transition:none}}
 footer{color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -123,7 +130,7 @@ footer{color:var(--muted);font-size:13px}
   <div class="wrap">
     <section class="meet">
       <figure>
-        <div class="phone"><video src="videos/meet-bumi.mp4" poster="videos/meet-bumi.jpg" controls playsinline preload="none"></video></div>
+        <div class="phone"><video class="pv" src="videos/previews/meet-bumi.mp4" data-full="videos/meet-bumi.mp4" poster="videos/meet-bumi.jpg" muted loop playsinline preload="none" data-sound aria-label="Preview, tap to play the full video"></video><span class="tap">▶ Tap for sound</span></div>
       </figure>
       <div>
         <h2>Meet Bumi</h2>
@@ -151,27 +158,27 @@ footer{color:var(--muted);font-size:13px}
       <p class="sub">Tap to play. Each runs 11 to 14 seconds: a hook in the first 2 seconds, the product or moment in use, then a clear payoff line. Shot on iPhone with no music, so your team can add its own sound.</p>
       <div class="reel">
         <figure>
-          <div class="phone"><video src="videos/bacon-bone.mp4" poster="videos/bacon-bone.jpg" controls playsinline muted preload="none"></video></div>
+          <div class="phone"><video class="pv" src="videos/previews/bacon-bone.mp4" data-full="videos/bacon-bone.mp4" poster="videos/bacon-bone.jpg" muted loop playsinline preload="none" aria-label="Preview, tap to play the full video"></video><span class="tap">▶ Tap to play</span></div>
           <figcaption><span class="kind toy">Product demo · Chew toy</span><strong>The bacon-scented bone</strong><span>Grip and tug-of-war shown up close, ending on "he won't give it back."</span></figcaption>
         </figure>
         <figure>
-          <div class="phone"><video src="videos/walk-time.mp4" poster="videos/walk-time.jpg" controls playsinline muted preload="none"></video></div>
+          <div class="phone"><video class="pv" src="videos/previews/walk-time.mp4" data-full="videos/walk-time.mp4" poster="videos/walk-time.jpg" muted loop playsinline preload="none" aria-label="Preview, tap to play the full video"></video><span class="tap">▶ Tap to play</span></div>
           <figcaption><span class="kind toy">Lifestyle · Leash and gear</span><strong>Walk time</strong><span>From "I said walk..." to leash on and out the door. Built for leashes, collars and trackers.</span></figcaption>
         </figure>
         <figure>
-          <div class="phone"><video src="videos/mealtime.mp4" poster="videos/mealtime.jpg" controls playsinline muted preload="none"></video></div>
+          <div class="phone"><video class="pv" src="videos/previews/mealtime.mp4" data-full="videos/mealtime.mp4" poster="videos/mealtime.jpg" muted loop playsinline preload="none" aria-label="Preview, tap to play the full video"></video><span class="tap">▶ Tap to play</span></div>
           <figcaption><span class="kind treat">Routine · Food and bowls</span><strong>Mealtime</strong><span>The stare, the scoop, gone in seconds, then a funny side-eye at the camera.</span></figcaption>
         </figure>
         <figure>
-          <div class="phone"><video src="videos/doormat.mp4" poster="videos/doormat.jpg" controls playsinline muted preload="none"></video></div>
+          <div class="phone"><video class="pv" src="videos/previews/doormat.mp4" data-full="videos/doormat.mp4" poster="videos/doormat.jpg" muted loop playsinline preload="none" aria-label="Preview, tap to play the full video"></video><span class="tap">▶ Tap to play</span></div>
           <figcaption><span class="kind toy">Routine · Home</span><strong>A quick paws on the mat</strong><span>Every walk ends on the doormat. Made for mats, rugs and home-care brands.</span></figcaption>
         </figure>
         <figure>
-          <div class="phone"><video src="videos/cozy-blanket.mp4" poster="videos/cozy-blanket.jpg" controls playsinline preload="none"></video></div>
+          <div class="phone"><video class="pv" src="videos/previews/cozy-blanket.mp4" data-full="videos/cozy-blanket.mp4" poster="videos/cozy-blanket.jpg" muted loop playsinline preload="none" data-sound aria-label="Preview, tap to play the full video"></video><span class="tap">▶ Tap for sound</span></div>
           <figcaption><span class="kind toy">Voiceover · Comfort</span><strong>The blanket thief</strong><span>A voiceover story ad: he steals the blanket and makes it his bed, then the fix: get him his own. Silent version available too.</span></figcaption>
         </figure>
         <figure>
-          <div class="phone"><video src="videos/treat-ritual.mp4" poster="videos/treat-ritual.jpg" controls playsinline muted preload="none"></video></div>
+          <div class="phone"><video class="pv" src="videos/previews/treat-ritual.mp4" data-full="videos/treat-ritual.mp4" poster="videos/treat-ritual.jpg" muted loop playsinline preload="none" aria-label="Preview, tap to play the full video"></video><span class="tap">▶ Tap to play</span></div>
           <figcaption><span class="kind treat">Reaction · Treats</span><strong>The treat ritual</strong><span>A step-by-step format built around his real habit of rolling on every good treat.</span></figcaption>
         </figure>
       </div>
@@ -226,7 +233,40 @@ document.getElementById('copy').addEventListener('click', function(){
   function pick(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
   try{navigator.clipboard.writeText(t).then(done,pick)}catch(e){pick()}
 });
-document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()})})});
+</script>
+<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var vids=[].slice.call(document.querySelectorAll('video.pv'));
+// Tap a preview: swap to the full video with sound + controls
+vids.forEach(function(v){
+  v.addEventListener('click',function(){
+    if(v.dataset.done)return; v.dataset.done=1;
+    v.src=v.dataset.full; v.loop=false; v.muted=false; v.controls=true;
+    v.parentNode.classList.add('full'); v.play().catch(function(){});
+  });
+  v.addEventListener('play',function(){if(!v.dataset.done)return;vids.forEach(function(o){if(o!==v&&o.dataset.done)o.pause()})});
+});
+// Short silent previews loop only while on screen
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(v.dataset.done)return;
+    if(e.isIntersecting&&!reduce){v.play().catch(function(){})}else{v.pause()}})},{threshold:.5});
+  vids.forEach(function(v){io.observe(v)});
+  // Sections and video cards fade up as you scroll
+  var items=[].slice.call(document.querySelectorAll('main section, .reel figure'));
+  items.forEach(function(el){el.classList.add('reveal')});
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,i=[].indexOf.call(el.parentNode.children,el);
+    el.style.transitionDelay=(el.matches('.reel figure')?(i%3)*90:0)+'ms';el.classList.add('in');ro.unobserve(el)}})},{threshold:.05});
+  items.forEach(function(el){ro.observe(el)});
+}
+// Stats count up once
+var stats=[].slice.call(document.querySelectorAll('.stat b'));
+if(!reduce){stats.forEach(function(b){var t=b.textContent,m=t.match(/^([\d.]+)(K?)(\+?)$/);if(!m)return;
+  var end=parseFloat(m[1]),dec=m[1].indexOf('.')>-1?1:0,st=null;
+  function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/1100,1),e=1-Math.pow(1-p,3);
+    b.textContent=(end*e).toFixed(dec)+m[2]+m[3];if(p<1)requestAnimationFrame(step);else b.textContent=t}
+  requestAnimationFrame(step)})}
+})();
 </script>
 
 </body>
