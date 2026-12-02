@@ -250,7 +250,7 @@ vids.forEach(function(v){
 // Short silent previews loop only while on screen
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(v.dataset.done)return;
-    if(e.isIntersecting&&!reduce){v.play().catch(function(){})}else{v.pause()}})},{threshold:.5});
+    if(e.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.5});
   vids.forEach(function(v){io.observe(v)});
   // Sections and video cards fade up as you scroll
   var items=[].slice.call(document.querySelectorAll('main section, .reel figure'));
